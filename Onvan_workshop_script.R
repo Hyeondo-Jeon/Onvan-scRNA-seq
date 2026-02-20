@@ -90,7 +90,7 @@ rm(Doublet_DMSO, sweep.DMSO, homotypic.prop, nEXP_poi, nEXP_poi.adj, pK_DMSO, bc
 # data merge ####
 # merge <- merge(DMSO, Onvan,  add.cell.ids = c("D", "O"), project = "sw1271", merge.data = TRUE)
 # merge <- subset(merge, Doublet %in% 'Singlet')
-load(file = 'merge.R')
+merge <- readRDS(file = 'merge.R')
 # rm(DMSO, Onvan)
 merge <- NormalizeData(merge)
 merge <- FindVariableFeatures(merge, selection.method = "vst", nfeatures = 6500)
@@ -160,4 +160,5 @@ DimPlot(tissue, label = T)
 FeaturePlot(tissue, features = c('PTPRC','CD3E','CD4','CD8A',"CD79A",'LYZ', 'CD1C','MS4A2','EPCAM','ACTA2','COL1A1','PECAM1'), label = T)
 table(tissue$seurat_clusters)
 dim(tissue)
+
 mye <- subset(tissue, seurat_clusters %in% c('2','6','7','11'))

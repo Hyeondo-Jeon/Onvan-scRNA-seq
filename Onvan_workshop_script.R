@@ -59,18 +59,18 @@ rm(DMSO)
 load(file = 'DMSO.R')
 
 # doublet filtering - DoubletFinder
-# set.seed(1234)
-# sweep.DMSO <- paramSweep(DMSO, PCs = 1:15, sct = F)
-# sweep.DMSO <- summarizeSweep(sweep.DMSO, GT = F)
-# bcmvn_DMSO <- find.pK(sweep.DMSO)
-# ggplot(bcmvn_DMSO, aes(pK, BCmetric, group = 1)) + geom_point() + geom_line()
-# homotypic.prop <- modelHomotypic(DMSO@meta.data$seurat_clusters)
-# nEXP_poi <- round(0.073*nrow(DMSO@meta.data))
-# nEXP_poi.adj <- round(nEXP_poi*(1-homotypic.prop))
-# pK_DMSO <- as.numeric(as.character(bcmvn_DMSO$pK[which.max(bcmvn_DMSO$BCmetric)]))
-# DMSO <- doubletFinder(DMSO, PCs = 1:15, pN = 0.25, pK= pK_DMSO, nExp = nEXP_poi, reuse.pANN = NULL, sct = F)
-# DMSO@meta.data <- DMSO@meta.data %>% rename_with(~"DoubletFinder", matches("^DF"))
-# table(DMSO$DoubletFinder)
+set.seed(1234)
+sweep.DMSO <- paramSweep(DMSO, PCs = 1:15, sct = F)
+sweep.DMSO <- summarizeSweep(sweep.DMSO, GT = F)
+bcmvn_DMSO <- find.pK(sweep.DMSO)
+ggplot(bcmvn_DMSO, aes(pK, BCmetric, group = 1)) + geom_point() + geom_line()
+homotypic.prop <- modelHomotypic(DMSO@meta.data$seurat_clusters)
+nEXP_poi <- round(0.073*nrow(DMSO@meta.data))
+nEXP_poi.adj <- round(nEXP_poi*(1-homotypic.prop))
+pK_DMSO <- as.numeric(as.character(bcmvn_DMSO$pK[which.max(bcmvn_DMSO$BCmetric)]))
+DMSO <- doubletFinder(DMSO, PCs = 1:15, pN = 0.25, pK= pK_DMSO, nExp = nEXP_poi, reuse.pANN = NULL, sct = F)
+DMSO@meta.data <- DMSO@meta.data %>% rename_with(~"DoubletFinder", matches("^DF"))
+table(DMSO$DoubletFinder)
 DimPlot(DMSO, reduction = 'umap', group.by = "DoubletFinder") + ggtitle(paste0('DoubletFinder DMSO Singlet: ',table(DMSO$DoubletFinder)[2],' Doublet: ',table(DMSO$DoubletFinder)[1]))
 # doublet filtering - scDblfinder
 set.seed(1234)
@@ -102,12 +102,9 @@ merge <- RunUMAP(merge, dims = 1:10)
 DimPlot(merge, group.by = 'Phase', label = T, label.size = 4) + ggtitle('')
 FeaturePlot(merge, 'PLK1', label = T, label.size = 4)
 
-# sce_obj <- as.SingleCellExperiment(merge, assay = c("RNA"))
-# library(zellkonverter)
-# writeH5AD(sce_obj, "test.h5ad", X_name = 'counts')
-
 # DEG
-# clu7 <- FindMarkers(merge, ident.1 = 7, ident.2 = 6)
+clu7 <- FindMarkers(merge, ident.1 = 7, ident.2 = 6)
+clu8 <- FindMarkers(merge, ident.1 = 8, ident.2 = 6)
 
 # DEG_KEGG_GO ####
 library(biomaRt)
@@ -162,3 +159,4 @@ table(tissue$seurat_clusters)
 dim(tissue)
 
 mye <- subset(tissue, seurat_clusters %in% c('2','6','7','11'))
+

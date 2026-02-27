@@ -101,6 +101,7 @@ merge <- FindClusters(merge, resolution = 0.4)
 merge <- RunUMAP(merge, dims = 1:10)
 DimPlot(merge, group.by = 'Phase', label = T, label.size = 4) + ggtitle('')
 FeaturePlot(merge, 'PLK1', label = T, label.size = 4)
+FeaturePlot(merge, 'PLK1', label = T, label.size = 4, split.by = 'orig.ident')
 
 # DEG
 clu7 <- FindMarkers(merge, ident.1 = 7, ident.2 = 6)
@@ -159,5 +160,6 @@ dotplot(enGO,label_format = 80, showCategory=10)
 # dim(tissue)
 
 # mye <- subset(tissue, seurat_clusters %in% c('2','6','7','11'))
+
 
 
